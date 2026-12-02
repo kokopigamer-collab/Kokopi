@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KOKOPI — Study smarter</title>
+  <style>
 /* Your existing CSS */
 
 #kokopi-chat-btn {
@@ -11,7 +12,6 @@
 
 /* More chatbot CSS */
 
-</style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 :root{--bg:#090b13;--panel:#111522;--panel2:#171d2d;--line:#283149;--text:#f2f4ff;--muted:#929bb4;--cyan:#53f3e5;--pink:#ff5db1;--yellow:#d8ff65}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#18243a 0,transparent 38%),var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;min-height:100vh}
@@ -119,7 +119,9 @@ h1{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:10px 0}.intro{color:va
   padding: 10px;
   font-weight: bold;
 }
-</style></head>
+</style>
+</head>
+<body>
 <!-- KOKOPI AI CHATBOT -->
 <button id="kokopi-chat-btn" onclick="toggleKokopiChat()">
   🤖 KOKOPI AI
@@ -187,7 +189,7 @@ document.getElementById("kokopi-form").addEventListener("submit", async function
   messages.scrollTop = messages.scrollHeight;
 });
 </script>
- <body>
+ 
 <div class="shell">
 <aside class="sidebar">
  <div><div class="brand">KO<span>KO</span>PI</div><div class="tag">YOUR STUDY SIDEKICK</div></div>
