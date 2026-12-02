@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KOKOPI — Study smarter</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#090b13;--panel:#111522;--panel2:#171d2d;--line:#283149;--text:#f2f4ff;--muted:#929bb4;--cyan:#53f3e5;--pink:#ff5db1;--yellow:#d8ff65}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#18243a 0,transparent 38%),var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.shell{display:flex;min-height:100vh}.sidebar{width:238px;padding:26px 18px;border-right:1px solid var(--line);background:#0c101a;display:flex;flex-direction:column;gap:30px}
+.brand{font-size:27px;font-weight:700;letter-spacing:3px}.brand span{color:var(--cyan)}.tag{font:10px 'DM Mono';color:var(--muted);letter-spacing:2px;margin-top:3px}
+.navlabel{font:10px 'DM Mono';letter-spacing:1.8px;color:#69738d;margin:0 10px 10px}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#aab2c8;text-align:left;padding:12px;border-radius:10px}.nav button.active,.nav button:hover{background:#1b2635;color:var(--cyan)}.nav button b{display:inline-block;width:25px;color:var(--pink)}
+.sidebottom{margin-top:auto;border:1px solid var(--line);padding:14px;border-radius:13px;background:linear-gradient(145deg,#151c2b,#101522)}.sidebottom small{color:var(--muted)}.sidebottom strong{display:block;margin:7px 0;color:var(--yellow)}
+main{flex:1;min-width:0;padding:30px clamp(18px,4vw,54px) 60px;max-width:1500px;margin:auto;width:100%}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:34px}.eyebrow{font:11px 'DM Mono';color:var(--cyan);letter-spacing:2px}.topright{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}.avatar{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--pink),#735bff);display:grid;place-items:center;color:white;font-weight:700}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:10px 0}.intro{color:var(--muted);max-width:620px;line-height:1.6}.glow{color:var(--cyan);text-shadow:0 0 22px #53f3e544}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.select,.search{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:10px}.search{min-width:220px;flex:1}.btn{border:0;border-radius:10px;padding:12px 17px;font-weight:700;background:var(--cyan);color:#081215}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn.secondary{background:#202a3d;color:var(--text);border:1px solid var(--line)}.btn.pink{background:var(--pink);color:#1a0814}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}.stat,.card{background:linear-gradient(145deg,#151b2a,#101522);border:1px solid var(--line);border-radius:15px;padding:18px}.stat small{color:var(--muted);font:10px 'DM Mono';letter-spacing:1.5px}.stat strong{display:block;font-size:27px;margin-top:7px}.stat em{font-style:normal;color:var(--cyan);font-size:12px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:32px 0 14px}.sectionhead h2{font-size:19px;margin:0}.sectionhead small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.subject{min-height:145px;position:relative;overflow:hidden;cursor:pointer;transition:.2s}.subject:hover{transform:translateY(-3px);border-color:#53f3e577}.subject .symbol{font-size:26px;margin-bottom:18px}.subject h3{margin:0 0 5px}.subject p{color:var(--muted);font-size:12px;margin:0}.subject:after{content:"";position:absolute;width:90px;height:90px;border:1px solid #53f3e522;border-radius:50%;right:-25px;bottom:-35px;box-shadow:0 0 0 12px #53f3e509,0 0 0 25px #53f3e506}
+.workspace{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}.card h3{margin:0 0 8px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.drop{border:1px dashed #52617e;border-radius:12px;padding:24px;text-align:center;background:#0d1320;margin:16px 0}.drop strong{display:block;margin:7px 0}.drop input{max-width:100%;color:var(--muted);font-size:12px}.field{width:100%;background:#0c111d;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px;margin:7px 0 12px}.field:focus,.select:focus,.search:focus{outline:1px solid var(--cyan)}textarea.field{min-height:110px;resize:vertical}.row{display:flex;gap:9px}.row>*{flex:1;min-width:0}.note{border:1px solid var(--line);background:#0e1421;border-radius:12px;padding:15px;margin-top:10px}.notehead{display:flex;justify-content:space-between;gap:10px}.pill{font:10px 'DM Mono';color:var(--cyan);border:1px solid #53f3e544;border-radius:20px;padding:4px 8px;white-space:nowrap}.note p{color:#bac2d5;font-size:13px;line-height:1.55}.note ul{padding-left:18px;color:#bac2d5;font-size:13px;line-height:1.7}.empty{color:var(--muted);font-size:13px;text-align:center;padding:25px}
+.hidden{display:none!important}.toast{position:fixed;bottom:20px;right:20px;background:#1b2937;border:1px solid var(--cyan);padding:12px 16px;border-radius:10px;display:none;z-index:5}.footer{margin-top:40px;color:#68728a;font:10px 'DM Mono';letter-spacing:1px}
+
+.login-btn{background:transparent;color:var(--cyan);border:1px solid #53f3e577;border-radius:9px;padding:9px 13px;font-weight:700}
+.login-btn:hover{background:#53f3e512}
+.user-chip{display:flex;align-items:center;gap:9px}
+.modal-backdrop{position:fixed;inset:0;background:#050711cc;backdrop-filter:blur(8px);display:grid;place-items:center;padding:18px;z-index:20}
+.auth-modal{width:min(440px,100%);background:linear-gradient(145deg,#182236,#101522);border:1px solid #35435f;border-radius:18px;padding:25px;box-shadow:0 20px 80px #0009;position:relative}
+.auth-modal h2{margin:10px 0 5px;font-size:25px}.auth-modal .muted{margin-bottom:18px}
+.auth-close{position:absolute;right:15px;top:13px;border:0;background:transparent;color:var(--muted);font-size:23px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:16px}.auth-tabs button{flex:1;background:#0d1421;color:var(--muted);border:1px solid var(--line);border-radius:9px;padding:10px}.auth-tabs button.active{color:var(--cyan);border-color:#53f3e577;background:#53f3e510}
+.auth-message{font-size:12px;color:var(--yellow);min-height:18px;margin:5px 0 10px}
+
+@media(max-width:850px){.sidebar{width:68px;padding:20px 9px}.brand{font-size:0}.brand span{font-size:23px}.tag,.navlabel,.nav button .navtxt,.sidebottom{display:none}.nav button{text-align:center;padding:13px 5px}.nav button b{width:auto}.grid{grid-template-columns:repeat(2,1fr)}.workspace{grid-template-columns:1fr}}
+@media(max-width:560px){.sidebar{display:none}main{padding:20px 15px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.grid{grid-template-columns:1fr 1fr}.topright .date{display:none}.controls>*{width:100%}.row{flex-direction:column}}
+</style></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <div><div class="brand">KO<span>KO</span>PI</div><div class="tag">YOUR STUDY SIDEKICK</div></div>
+ <div><p class="navlabel">WORKSPACE</p><nav class="nav">
+  <button class="active" data-view="home"><b>⌂</b><span class="navtxt"> Dashboard</span></button>
+  <button data-view="notes"><b>▤</b><span class="navtxt"> My notes</span></button>
+  <button data-view="create"><b>✳</b><span class="navtxt"> AI note maker</span></button>
+ </nav></div>
+ <div class="sidebottom"><small>STUDY MODE // ON</small><strong>Small steps. Big scores.</strong><small>Keep learning, keep glowing.</small></div>
+</aside>
+<main>
+ <div class="top"><div class="eyebrow">KOKOPI / LEARN HUB</div><div class="topright"><span class="date" id="today"></span><div class="user-chip"><span id="userLabel" class="date">Guest</span><button class="login-btn" id="authOpen">Log in</button><div class="avatar" id="userAvatar">K</div></div></div></div>
+ <section id="homeView">
+  <div class="eyebrow">WELCOME BACK, LEARNER</div><h1>Make learning<br><span class="glow">feel different.</span></h1>
+  <p class="intro">Your all-in-one study space for NCERT Classes 8, 9 &amp; 10. Keep your notes organised, turn study material into clear revision notes, and make every study session count.</p>
+  <div class="controls">
+   <select class="select" id="grade"><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select>
+   <select class="select" id="board"><option>CBSE / NCERT</option><option>NCERT</option></select>
+   <input class="search" id="search" placeholder="⌕  Search subjects or notes...">
+   <button class="btn" onclick="showView('create')">＋ Create notes</button>
+  </div>
+  <div class="stats"><div class="stat"><small>YOUR LIBRARY</small><strong id="noteCount">0</strong><em> saved notes</em></div><div class="stat"><small>YOUR CLASS</small><strong id="classStat">08</strong><em> NCERT track</em></div><div class="stat"><small>STUDY STATUS</small><strong>READY</strong><em> <span>✦</span> let's go</em></div></div>
+  <div class="sectionhead"><h2>Explore subjects</h2><small>SELECT A SUBJECT ↘</small></div>
+  <div class="grid" id="subjects">
+   <div class="card subject" data-subject="Mathematics"><div class="symbol">∑</div><h3>Mathematics</h3><p>Numbers, logic &amp; problem solving</p></div>
+   <div class="card subject" data-subject="Science"><div class="symbol">⚗</div><h3>Science</h3><p>Discover how the world works</p></div>
+   <div class="card subject" data-subject="Social Science"><div class="symbol">◈</div><h3>Social Science</h3><p>History, geography &amp; civics</p></div>
+   <div class="card subject" data-subject="English"><div class="symbol">Aa</div><h3>English</h3><p>Read, write &amp; communicate</p></div>
+   <div class="card subject" data-subject="Hindi"><div class="symbol">अ</div><h3>Hindi</h3><p>भाषा और साहित्य</p></div>
+   <div class="card subject" data-subject="Sanskrit"><div class="symbol">ॐ</div><h3>Sanskrit</h3><p>भाषा अभ्यास</p></div>
+  </div>
+ </section>
+ <section id="createView" class="hidden">
+  <div class="eyebrow">✳ KOKOPI AI LAB</div><h1>Turn sources into<br><span class="glow">study-ready notes.</span></h1>
+  <p class="intro">Add your class material below. KOKOPI will organise the text into a quick revision sheet.</p>
+  <div class="workspace">
+   <div class="card"><h3>01 / Add your source</h3><p class="muted">Upload a text file or paste content from your textbook, class notes, or a learning source.</p>
+    <label class="muted">CLASS &amp; SUBJECT</label><div class="row"><select class="field" id="makeGrade"><option>Class 8</option><option>Class 9</option><option>Class 10</option></select><select class="field" id="makeSubject"><option>Science</option><option>Mathematics</option><option>Social Science</option><option>English</option><option>Hindi</option><option>Sanskrit</option><option>Other</option></select></div>
+    <label class="muted">TOPIC / CHAPTER NAME</label><input class="field" id="topic" placeholder="e.g. Crop Production and Management">
+    <div class="drop"><div style="font-size:26px">⇧</div><strong>Drop a file or choose one</strong><small class="muted">TXT, MD or text-based notes</small><br><input type="file" id="file" accept=".txt,.md,.csv"></div>
+    <label class="muted">OR PASTE YOUR SOURCE TEXT</label><textarea class="field" id="source" placeholder="Paste textbook extracts, your notes, or material from a website here..."></textarea>
+    <button class="btn" style="width:100%" id="generate">✳ Generate revision notes</button>
+    <p class="muted" style="font-size:11px">Prototype note: this demo organises pasted text locally. A connected AI service is needed for full AI generation from PDFs and web links.</p>
+   </div>
+   <div class="card"><h3>02 / Your generated notes</h3><p class="muted">A clean, quick-to-revise summary appears here.</p><div id="preview" class="empty">Your notes will appear here after you generate them.</div></div>
+  </div>
+ </section>
+ <section id="notesView" class="hidden">
+  <div class="eyebrow">YOUR PERSONAL LIBRARY</div><h1>My <span class="glow">notes.</span></h1><p class="intro">Everything you save, in one place.</p>
+  <div class="controls"><select class="select" id="filterGrade"><option value="">All classes</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select><select class="select" id="filterSubject"><option value="">All subjects</option><option>Science</option><option>Mathematics</option><option>Social Science</option><option>English</option><option>Hindi</option><option>Sanskrit</option><option>Other</option></select><button class="btn" onclick="showView('create')">＋ New notes</button></div>
+  <div id="library"></div>
+ </section>
+ <div class="footer">KOKOPI STUDY HUB · BUILT FOR CURIOUS MINDS · LEARN AT YOUR OWN PACE</div>
+</main></div>
+<div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-label="Email login">
+ <div class="auth-modal">
+  <button class="auth-close" id="authClose" aria-label="Close">×</button>
+  <div class="brand">KO<span>KO</span>PI</div>
+  <div class="eyebrow" style="margin-top:15px">YOUR STUDY SPACE</div>
+  <h2 id="authTitle">Welcome back.</h2>
+  <p class="muted" id="authSubtitle">Log in with your email to access your study space.</p>
+  <div class="auth-tabs"><button class="active" id="loginTab">Log in</button><button id="signupTab">Create account</button></div>
+  <form id="authForm">
+   <label class="muted" for="authName" id="nameLabel" style="display:none">YOUR NAME</label>
+   <input class="field" id="authName" placeholder="Your name" autocomplete="name" style="display:none">
+   <label class="muted" for="authEmail">EMAIL ADDRESS</label>
+   <input class="field" id="authEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+   <label class="muted" for="authPassword">PASSWORD</label>
+   <input class="field" id="authPassword" type="password" placeholder="Enter password" autocomplete="current-password" minlength="6" required>
+   <div class="auth-message" id="authMessage"></div>
+   <button class="btn" style="width:100%" id="authSubmit" type="submit">Log in →</button>
+  </form>
+  <p class="muted" style="font-size:11px;margin:15px 0 0">Demo mode: account details are stored only in this browser. This is not secure production authentication.</p>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);let notes=JSON.parse(localStorage.getItem('kokopiNotes')||'[]');
+$('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2300)}
+function showView(v){['home','create','notes'].forEach(x=>$(x+'View').classList.toggle('hidden',x!==v));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='notes')renderLibrary()}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+document.querySelectorAll('.subject').forEach(el=>el.onclick=()=>{$('makeSubject').value=el.dataset.subject;showView('create')});
+$('grade').onchange=()=>{$('classStat').textContent=String($('grade').value).padStart(2,'0');$('makeGrade').value='Class '+$('grade').value};
+$('file').onchange=async e=>{const f=e.target.files[0];if(f){$('source').value=await f.text();if(!$('topic').value)$('topic').value=f.name.replace(/\.[^.]+$/,'');toast('Source file loaded')}}; 
+function makeSummary(raw){let clean=raw.replace(/\s+/g,' ').trim();let sentences=clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[];sentences=sentences.map(s=>s.trim()).filter(s=>s.length>25);let keywords=[...new Set((clean.toLowerCase().match(/\b[a-z][a-z-]{4,}\b/g)||[]).filter(w=>!['which','there','their','these','those','about','would','could','should','because','where','while','being','other','every','first','their','through','using'].includes(w)))].slice(0,8);let points=sentences.slice(0,6);return {summary:points.slice(0,3).join(' ')||clean.slice(0,450),points:points.slice(0,6),keywords}}
+$('generate').onclick=()=>{let raw=$('source').value.trim();if(!raw){toast('Add or paste some source text first');return}let data=makeSummary(raw),topic=$('topic').value.trim()||'Untitled topic',grade=$('makeGrade').value,subject=$('makeSubject').value;let html=`<div class="note"><div class="notehead"><strong>${esc(topic)}</strong><span class="pill">${esc(grade)}</span></div><p><b>QUICK SUMMARY</b><br>${esc(data.summary)}</p><b style="font-size:12px">KEY POINTS</b><ul>${data.points.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><p><b>KEY TERMS</b><br>${data.keywords.map(esc).join(' · ')||'Review the key terms in your source.'}</p><button class="btn" id="saveNote">Save to my library</button></div>`;$('preview').className='';$('preview').innerHTML=html;$('saveNote').onclick=()=>{notes.unshift({id:Date.now(),topic,grade,subject,summary:data.summary,points:data.points,keywords:data.keywords});localStorage.setItem('kokopiNotes',JSON.stringify(notes));updateCount();toast('Saved to your KOKOPI library!')}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function updateCount(){$('noteCount').textContent=notes.length}
+function renderLibrary(){let g=$('filterGrade').value,s=$('filterSubject').value,list=notes.filter(n=>(!g||n.grade===g)&&(!s||n.subject===s));$('library').innerHTML=list.length?list.map(n=>`<article class="note"><div class="notehead"><strong>${esc(n.topic)}</strong><span class="pill">${esc(n.grade)} · ${esc(n.subject)}</span></div><p>${esc(n.summary)}</p><button class="btn secondary" onclick="deleteNote(${n.id})">Delete note</button></article>`).join(''):'<div class="card empty">No notes yet. Create your first revision sheet!</div>'}
+function deleteNote(id){notes=notes.filter(n=>n.id!==id);localStorage.setItem('kokopiNotes',JSON.stringify(notes));updateCount();renderLibrary();toast('Note deleted')}
+$('filterGrade').onchange=renderLibrary;$('filterSubject').onchange=renderLibrary;
+$('search').oninput=()=>{let q=$('search').value.toLowerCase();document.querySelectorAll('.subject').forEach(el=>el.style.display=el.dataset.subject.toLowerCase().includes(q)?'':'none')};
+
+// Front-end demo email authentication. For real accounts, connect a secure auth provider.
+let authMode='login';
+const currentUser=()=>JSON.parse(localStorage.getItem('kokopiUser')||'null');
+function setAuthMode(mode){
+ authMode=mode;
+ $('loginTab').classList.toggle('active',mode==='login');
+ $('signupTab').classList.toggle('active',mode==='signup');
+ $('authTitle').textContent=mode==='login'?'Welcome back.':'Create your account.';
+ $('authSubtitle').textContent=mode==='login'?'Log in with your email to access your study space.':'Join KOKOPI and keep your study notes together.';
+ $('nameLabel').style.display=mode==='signup'?'block':'none';
+ $('authName').style.display=mode==='signup'?'block':'none';
+ $('authName').required=mode==='signup';
+ $('authPassword').autocomplete=mode==='login'?'current-password':'new-password';
+ $('authSubmit').textContent=mode==='login'?'Log in →':'Create account →';
+ $('authMessage').textContent='';
+}
+function refreshAuth(){
+ const u=currentUser();
+ $('userLabel').textContent=u?u.name:'Guest';
+ $('userAvatar').textContent=u?u.name.trim().charAt(0).toUpperCase():'K';
+ $('authOpen').textContent=u?'Log out':'Log in';
+}
+$('authOpen').onclick=()=>{
+ if(currentUser()){
+  localStorage.removeItem('kokopiUser');refreshAuth();toast('You are logged out');
+ }else{
+  $('authModal').classList.remove('hidden');setAuthMode('login');$('authEmail').focus();
+ }
+};
+$('authClose').onclick=()=>$('authModal').classList.add('hidden');
+$('authModal').onclick=e=>{if(e.target===$('authModal'))$('authModal').classList.add('hidden')};
+$('loginTab').onclick=()=>setAuthMode('login');
+$('signupTab').onclick=()=>setAuthMode('signup');
+$('authForm').onsubmit=e=>{
+ e.preventDefault();
+ const email=$('authEmail').value.trim().toLowerCase();
+ const password=$('authPassword').value;
+ const users=JSON.parse(localStorage.getItem('kokopiDemoUsers')||'{}');
+ if(authMode==='signup'){
+  const name=$('authName').value.trim();
+  if(!name){$('authMessage').textContent='Please enter your name.';return}
+  if(users[email]){$('authMessage').textContent='An account with this email already exists.';return}
+  users[email]={name,password};localStorage.setItem('kokopiDemoUsers',JSON.stringify(users));
+  localStorage.setItem('kokopiUser',JSON.stringify({name,email}));
+  $('authModal').classList.add('hidden');refreshAuth();toast('Welcome to KOKOPI, '+name+'!');
+ }else{
+  const account=users[email];
+  if(!account||account.password!==password){$('authMessage').textContent='Email or password is incorrect. Try creating an account.';return}
+  localStorage.setItem('kokopiUser',JSON.stringify({name:account.name,email}));
+  $('authModal').classList.add('hidden');refreshAuth();toast('Welcome back, '+account.name+'!');
+ }
+};
+refreshAuth();
+
+updateCount();
+</script></body></html>
