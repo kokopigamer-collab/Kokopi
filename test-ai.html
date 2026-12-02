@@ -38,7 +38,7 @@
         );
 
         const data = await response.json();
-        result.textContent = data.reply || data.error || "No reply received.";
+       result.textContent = data.reply || JSON.stringify(data, null, 2);
       } catch (error) {
         result.textContent = "Connection failed: " + error.message;
       }
