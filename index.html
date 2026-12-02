@@ -3,7 +3,15 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KOKOPI — Study smarter</title>
-<style>
+/* Your existing CSS */
+
+#kokopi-chat-btn {
+  /* New chatbot CSS */
+}
+
+/* More chatbot CSS */
+
+</style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 :root{--bg:#090b13;--panel:#111522;--panel2:#171d2d;--line:#283149;--text:#f2f4ff;--muted:#929bb4;--cyan:#53f3e5;--pink:#ff5db1;--yellow:#d8ff65}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#18243a 0,transparent 38%),var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;min-height:100vh}
@@ -33,8 +41,153 @@ h1{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:10px 0}.intro{color:va
 
 @media(max-width:850px){.sidebar{width:68px;padding:20px 9px}.brand{font-size:0}.brand span{font-size:23px}.tag,.navlabel,.nav button .navtxt,.sidebottom{display:none}.nav button{text-align:center;padding:13px 5px}.nav button b{width:auto}.grid{grid-template-columns:repeat(2,1fr)}.workspace{grid-template-columns:1fr}}
 @media(max-width:560px){.sidebar{display:none}main{padding:20px 15px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.grid{grid-template-columns:1fr 1fr}.topright .date{display:none}.controls>*{width:100%}.row{flex-direction:column}}
+/* KOKOPI AI CHAT */
+#kokopi-chat-btn {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 1000;
+  background: #53f3e5;
+  color: #081215;
+  border: 0;
+  border-radius: 30px;
+  padding: 15px 22px;
+  font-weight: 700;
+  box-shadow: 0 0 20px #53f3e555;
+}
+
+#kokopi-chat {
+  position: fixed;
+  right: 22px;
+  bottom: 85px;
+  width: min(360px, calc(100vw - 30px));
+  height: 440px;
+  background: #111522;
+  border: 1px solid #53f3e5;
+  border-radius: 16px;
+  z-index: 1000;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#kokopi-chat.open {
+  display: flex;
+}
+
+#kokopi-chat header {
+  padding: 15px;
+  color: #53f3e5;
+  border-bottom: 1px solid #283149;
+  font-weight: bold;
+}
+
+#kokopi-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  font-size: 13px;
+}
+
+#kokopi-messages p {
+  background: #202a3d;
+  padding: 10px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+}
+
+#kokopi-chat form {
+  display: flex;
+  gap: 7px;
+  padding: 10px;
+}
+
+#kokopi-chat input {
+  flex: 1;
+  min-width: 0;
+  background: #0c111d;
+  color: white;
+  border: 1px solid #283149;
+  padding: 11px;
+  border-radius: 9px;
+}
+
+#kokopi-chat form button {
+  background: #53f3e5;
+  border: 0;
+  border-radius: 9px;
+  padding: 10px;
+  font-weight: bold;
+}
 </style></head>
-<body>
+<!-- KOKOPI AI CHATBOT -->
+<button id="kokopi-chat-btn" onclick="toggleKokopiChat()">
+  🤖 KOKOPI AI
+</button>
+
+<div id="kokopi-chat">
+  <header>
+    KOKOPI AI
+    <button onclick="toggleKokopiChat()" style="float:right">✕</button>
+  </header>
+
+  <div id="kokopi-messages">
+    <p>🤖 Hello! I'm KOKOPI AI. Ask me anything about your studies!</p>
+  </div>
+
+  <form id="kokopi-form">
+    <input id="kokopi-input" placeholder="Ask your question..." required>
+    <button type="submit">Send</button>
+  </form>
+</div>
+ <script>
+function toggleKokopiChat() {
+  document.getElementById("kokopi-chat").classList.toggle("open");
+}
+
+document.getElementById("kokopi-form").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const input = document.getElementById("kokopi-input");
+  const messages = document.getElementById("kokopi-messages");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  const userMessage = document.createElement("p");
+  userMessage.textContent = "You: " + message;
+  messages.appendChild(userMessage);
+
+  input.value = "";
+
+  const loading = document.createElement("p");
+  loading.textContent = "KOKOPI AI is thinking...";
+  messages.appendChild(loading);
+
+  try {
+    const response = await fetch(
+      "https://kokopi-ai.kokopigamer.workers.dev/",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message: message })
+      }
+    );
+
+    const data = await response.json();
+    loading.textContent = data.reply
+      ? "KOKOPI AI: " + data.reply
+      : "Error: " + (data.details || data.error || "Please try again.");
+  } catch (error) {
+    loading.textContent = "Connection error. Please try again.";
+  }
+
+  messages.scrollTop = messages.scrollHeight;
+});
+</script>
+ <body>
 <div class="shell">
 <aside class="sidebar">
  <div><div class="brand">KO<span>KO</span>PI</div><div class="tag">YOUR STUDY SIDEKICK</div></div>
